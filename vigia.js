@@ -7,11 +7,9 @@ const fs = require("fs");
 const TOKEN = process.env.HCLOUD_TOKEN, TEMA = process.env.NTFY_TOPIC, PROYECTO = process.env.PROYECTO || "17030969";
 const PRUEBA = process.env.PRUEBA === "true";
 // orden de preferencia: 8 GB primero, después 4 GB
-const PLANES = [
-  { t: "cx33", txt: "CX33 · 4 núcleos · 8 GB" },
-  { t: "cax21", txt: "CAX21 (ARM) · 4 núcleos · 8 GB" },
-  { t: "cx23", txt: "CX23 · 2 núcleos · 4 GB" },
-  { t: "cax11", txt: "CAX11 (ARM) · 2 núcleos · 4 GB" },
+const PLANES = [ // Daniel (5-dic-2026): nada de 4 GB, solo 8 GB para tener espacio de sobra
+  { t: "cx33", txt: "CX33 · 4 núcleos · 8 GB · 80 GB (el mismo de tu amigo)" },
+  { t: "cax21", txt: "CAX21 (ARM) · 4 núcleos · 8 GB · 80 GB" },
 ];
 const SITIOS = { nbg1: "Núremberg (Alemania)", fsn1: "Falkenstein (Alemania)", hel1: "Helsinki (Finlandia)" };
 const ORDEN_SITIO = ["nbg1", "fsn1", "hel1"];

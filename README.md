@@ -1,6 +1,6 @@
 # vigia-hetzner
 
-Aviso al celular (app **ntfy**) cuando hay cupo en los planes baratos de Hetzner (CX33, CAX21, CX23, CAX11).
+Aviso al celular (app **ntfy**) cuando hay cupo en los planes baratos de Hetzner de 8 GB (CX33 y CAX21).
 
 - Revisa cada 20 segundos mientras corre (GitHub lo prende cada ~5 minutos).
 - **Solo mira:** usa una llave de Hetzner de **solo lectura** y nunca compra nada.
