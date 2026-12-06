@@ -8,6 +8,9 @@ on:
         description: "Mandar un aviso de prueba al celular"
         type: boolean
         default: true
+permissions:
+  contents: read
+  actions: write
 concurrency:
   group: vigia
   cancel-in-progress: false
@@ -35,3 +38,10 @@ jobs:
         with:
           path: estado.json
           key: vigia-estado-${{ github.run_id }}
+      # GitHub a veces tarda en prender el horario: cada corrida deja lanzada la siguiente,
+      # así el vigía nunca se queda dormido (en repositorios públicos no tiene costo).
+      - name: Lanzar la siguiente revisión
+        if: ${{ always() && inputs.prueba != true }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run vigia.yml -R ${{ github.repository }} -f prueba=false
