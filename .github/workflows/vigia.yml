@@ -1,0 +1,37 @@
+name: Vigía de cupos Hetzner
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: "Mandar un aviso de prueba al celular"
+        type: boolean
+        default: true
+concurrency:
+  group: vigia
+  cancel-in-progress: false
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/cache/restore@v4
+        with:
+          path: estado.json
+          key: vigia-estado-${{ github.run_id }}
+          restore-keys: vigia-estado-
+      - run: node vigia.js
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HCLOUD_TOKEN }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          PRUEBA: ${{ inputs.prueba }}
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: estado.json
+          key: vigia-estado-${{ github.run_id }}
